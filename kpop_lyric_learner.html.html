@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>K-Pop MV 韓文單字學習機 - N.Flying 옥탑방 (Rooftop)</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+      background-color: #F2F3F5;
+      color: #1F2937;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .font-kr {
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* 主卡片與按鍵的柔和立體感 */
+    .soft-card {
+      background: #FFFFFF;
+      box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    }
+
+    .control-btn {
+      background: #F4F5F7;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .control-btn:active {
+      transform: scale(0.94);
+      background: #E5E7EB;
+    }
+
+    .control-btn.active {
+      background: #1C1D21;
+      color: #FFFFFF;
+      border-color: #1C1D21;
+    }
+
+    /* 可愛黃色小鴨走路搖擺動畫 */
+    @keyframes duckWaddle {
+      0%, 100% {
+        transform: translateX(-50%) translateY(0px) rotate(-4deg);
+      }
+      50% {
+        transform: translateX(-50%) translateY(-4px) rotate(5deg);
+      }
+    }
+
+    .duck-idle {
+      transform: translateX(-50%);
+    }
+
+    .duck-playing {
+      animation: duckWaddle 0.55s infinite ease-in-out;
+    }
+
+    /* 歌詞卡片淡入動畫 */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-lyric {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-3 px-3 sm:py-5 sm:px-4">
+
+  <!-- 主容器：手機版與平板置中卡片寬度 -->
+  <main class="w-full max-w-[420px] flex flex-col flex-1 justify-between gap-3">
+
+    <!-- ==================== 1. 頂部主播放卡片 (YouTube 影片 + 歌名 + 小鴨進度條) ==================== -->
+    <section class="soft-card rounded-[24px] p-3 sm:p-3.5 border border-gray-100">
+      <!-- 16:9 響應式 YouTube 影片容器 -->
+      <div class="relative w-full aspect-video bg-neutral-900 rounded-[16px] overflow-hidden shadow-inner">
+        <!-- 直接使用標準無限制 iframe 避免 WebView Error 153，並透過 postMessage 與 YT API 雙重溝通 -->
+        <iframe
+          id="yt-iframe"
+          class="w-full h-full border-0"
+          src="https://www.youtube.com/embed/VcjzHMhBtf0?enablejsapi=1&playsinline=1&rel=0&modestbranding=1"
+          title="N.Flying - 옥탑방 (Rooftop) MV"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+
+        <!-- 純模擬練習模式遮罩 (當使用者點擊「模擬播放模式」或手機完全離線時顯示) -->
+        <div id="practice-mode-overlay" class="hidden absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-900 to-indigo-950 text-white flex flex-col items-center justify-center p-4 text-center">
+          <div class="w-11 h-11 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center mb-2">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-amber-300">模擬計時同步模式已啟動</p>
+          <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+            不受行動裝置網頁嵌入限制影響<br />直接按下方「播放鍵」即可同步學習歌詞與單字！
+          </p>
+        </div>
+      </div>
+
+      <!-- 影片來源快捷切換列 (解決手機瀏覽器無法播放時的備援切換) -->
+      <div class="mt-2 px-1 flex items-center justify-between text-[11px] text-gray-500">
+        <span id="source-status-text" class="truncate">來源：YouTube 官方 MV</span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-switch-source" class="px-2 py-0.5 rounded-md bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium transition">
+            切換音源版
+          </button>
+          <button id="btn-toggle-practice" class="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200/80 font-medium transition">
+            模擬播放模式
+          </button>
+        </div>
+      </div>
+
+      <!-- 歌曲資訊與單字/句子進度徽章 -->
+      <div class="mt-2.5 px-1 flex items-start justify-between">
+        <div>
+          <h1 id="song-title" class="text-[17px] font-bold text-gray-900 tracking-tight font-kr">
+            옥탑방 (Rooftop)
+          </h1>
+          <p id="song-artist" class="text-[13px] text-gray-500 font-medium mt-0.5 font-kr">
+            엔플라잉 (N.Flying)
+          </p>
+        </div>
+        <div class="text-right">
+          <span id="progress-counter" class="inline-block font-mono text-[13px] font-semibold text-gray-700 bg-gray-100 border border-gray-200/80 px-2.5 py-1 rounded-xl">
+            0 / 24
+          </span>
+          <div id="loop-status-badge" class="hidden text-[11px] font-bold text-amber-600 mt-1">
+            單句循環中
+          </div>
+        </div>
+      </div>
+
+      <!-- 可愛黃色小鴨與點狀進度條 -->
+      <div class="mt-4 mb-0.5 px-1">
+        <div id="progress-track" class="relative h-9 flex items-end cursor-pointer touch-none" title="點擊或拖曳跳轉歌曲進度">
+          <!-- 點狀軌道背景 -->
+          <div class="w-full border-b-[3px] border-dotted border-gray-300 mb-1.5"></div>
+          <!-- 已播放進度黃色實線 -->
+          <div id="progress-fill" class="absolute bottom-1.5 left-0 h-[3px] bg-amber-400 rounded-full transition-all duration-150" style="width: 0%;"></div>
+
+          <!-- 可愛黃色小鴨 SVG 吉祥物 -->
+          <div id="duck-mascot" class="duck-idle absolute bottom-1.5 transition-all duration-150 pointer-events-none" style="left: 4%;">
+            <svg width="30" height="28" viewBox="0 0 38 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- 小鴨頭頂呆毛 -->
+              <path d="M19 5C18.5 2.5 21 1.5 22 4C23 2 25 3 24 5.5" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 圓滾滾身體與頭部 -->
+              <path d="M9 22C7.5 18.5 9.5 15 12.5 14.5C12 9.5 15.5 5.5 20.5 5.5C25.5 5.5 28.5 9.5 28 14.5C30.5 15.5 32 19 30.5 23C29 27 24.5 28.5 19.5 28.5C14 28.5 10.5 26 9 22Z" fill="#FDE047" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/>
+              <!-- 尾巴小翹毛 -->
+              <path d="M9.5 21L6.5 19.5L8.5 23.5" fill="#FDE047" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- 小翅膀 -->
+              <path d="M15.5 19.5C17.5 18.5 20.5 19.5 21 22C20 24 17 24 15.5 22.5" fill="#FACC15" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round"/>
+              <!-- 橘色扁扁鴨嘴 -->
+              <path d="M27 12.5C29.8 12.2 32.5 13.2 32.5 14.7C32.5 16.2 29.8 16.8 27 16.2C26.2 15.2 26.2 13.5 27 12.5Z" fill="#FB923C" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- 圓圓黑眼睛 -->
+              <circle cx="24" cy="11.2" r="1.7" fill="#1F2937"/>
+              <!-- 眼睛高光 -->
+              <circle cx="24.5" cy="10.6" r="0.6" fill="#FFFFFF"/>
+              <!-- 粉紅小腮紅 -->
+              <ellipse cx="22.5" cy="14.2" rx="1.8" ry="1.1" fill="#FDA4AF"/>
+              <!-- 橘色小鴨腳丫 -->
+              <path d="M16 28.5V31M14.5 31H17.5" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22.5 28.5V31M21 31H24" stroke="#EA580C" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <!-- 時間標示 -->
+        <div class="flex justify-between text-[11px] font-mono text-gray-400 mt-0.5">
+          <span id="current-time-display">00:00</span>
+          <span id="duration-display">03:32</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 中間動態歌詞與重點單字解析區 ==================== -->
+    <section class="flex-1 flex flex-col justify-center my-0.5 min-h-[195px]">
+      <!-- 初始提示狀態 -->
+      <div id="idle-guide" class="text-center px-3 py-4">
+        <p class="text-[14px] text-gray-600 leading-relaxed font-medium">
+          按下播放，單字與歌詞會跟著歌出現。<br />
+          點擊單字卡片可加入「我的單字本」複習。
+        </p>
+        <div class="mt-3.5 inline-flex items-center gap-1.5 text-xs text-gray-500 bg-white/80 border border-gray-200/60 px-3.5 py-1.5 rounded-full shadow-2xs">
+          <span>提示：也可點下方</span>
+          <span class="font-bold text-gray-800">清單按鈕</span>
+          <span>直接點選任意歌詞跳轉</span>
+        </div>
+      </div>
+
+      <!-- 動態歌詞與單字卡片 -->
+      <div id="active-lyric-container" class="hidden flex-col gap-2.5 animate-lyric">
+        <!-- 韓文原句與中文翻譯卡 -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-xs border border-gray-100">
+          <div class="flex items-center justify-between mb-1">
+            <span id="lyric-section-tag" class="text-[11px] font-semibold tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
+              Verse 1
+            </span>
+            <span id="lyric-timestamp-tag" class="text-[11px] font-mono text-gray-400">
+              00:15
+            </span>
+          </div>
+          <p id="current-ko-lyric" class="text-[19px] sm:text-[20px] font-bold text-gray-900 leading-snug font-kr">
+            <!-- 韓文歌詞 -->
+          </p>
+          <p id="current-zh-lyric" class="text-[13.5px] text-gray-600 mt-1 font-medium">
+            <!-- 中文翻譯 -->
+          </p>
+        </div>
+
+        <!-- 本句重點韓文單字卡列表 -->
+        <div id="vocab-cards-wrapper" class="grid grid-cols-1 gap-2">
+          <!-- 由 JS 動態生成單字卡 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 底部控制面板 (兩排按鍵配置) ==================== -->
+    <footer class="pt-1 pb-1">
+      <!-- 第一排：5 個圓角功能鍵 -->
+      <div class="grid grid-cols-5 gap-2 mb-3.5">
+        <!-- 1. 播放速度切換 -->
+        <button id="btn-speed" class="control-btn h-11 rounded-2xl flex items-center justify-center font-mono text-[13.5px] font-semibold text-gray-700" title="切換播放速度">
+          1x
+        </button>
+
+        <!-- 2. 完整歌詞與單字時間軸清單 -->
+        <button id="btn-list" class="control-btn h-11 rounded-2xl flex items-center justify-center text-gray-700" title="完整歌詞與單字清單">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+        </button>
+
+        <!-- 3. 我的收藏單字本 -->
+        <button id="btn-wordbook" class="control-btn relative h-11 rounded-2xl flex items-center justify-center text-gray-700" title="我的收藏單字本">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          <span id="saved-count-badge" class="hidden absolute -top-1.5 -right-1.5 bg-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">
+            0
+          </span>
+        </button>
+
+        <!-- 4. 單句循環按鈕 -->
+        <button id="btn-loop-line" class="control-btn h-11 rounded-2xl flex items-center justify-center text-gray-700" title="單句循環播放">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+
+        <!-- 5. AB 區段複讀按鈕 -->
+        <button id="btn-ab-loop" class="control-btn h-11 rounded-2xl flex items-center justify-center font-mono text-[13px] font-bold text-gray-700" title="設定 A-B 區段循環">
+          AB
+        </button>
+      </div>
+
+      <!-- 第二排：主播放控制列 -->
+      <div class="flex items-center justify-between px-3 sm:px-5">
+        <!-- 從頭開始 -->
+        <button id="btn-restart" class="p-2.5 text-gray-400 hover:text-gray-800 active:scale-90 transition" title="重新開始">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+          </svg>
+        </button>
+
+        <!-- 上一句 -->
+        <button id="btn-prev" class="p-2.5 text-gray-800 hover:text-black active:scale-90 transition" title="上一句歌詞">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+          </svg>
+        </button>
+
+        <!-- 中央大圓形播放/暫停按鈕 -->
+        <button id="btn-play-pause" class="w-15 h-15 w-[62px] h-[62px] rounded-full bg-[#1C1D21] text-white flex items-center justify-center shadow-lg hover:bg-black active:scale-95 transition" title="播放 / 暫停">
+          <svg id="icon-play" class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="icon-pause" class="w-7 h-7 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+          </svg>
+        </button>
+
+        <!-- 下一句 -->
+        <button id="btn-next" class="p-2.5 text-gray-800 hover:text-black active:scale-90 transition" title="下一句歌詞">
+          <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+          </svg>
+        </button>
+
+        <!-- 新增 / 匯入自訂 YouTube MV 範本 (+) -->
+        <button id="btn-add-song" class="p-2.5 text-gray-500 hover:text-gray-900 active:scale-90 transition" title="匯入其他 YouTube MV 歌詞">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 彈出視窗 1：完整歌詞與單字時間軸清單 ==================== -->
+  <div id="modal-list" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[460px] h-[82vh] sm:h-[76vh] rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">完整歌詞與單字時間軸 (共 24 句)</h2>
+          <p class="text-xs text-gray-500">點擊任意句子即可跳轉播放該段落</p>
+        </div>
+        <button onclick="closeModal('modal-list')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200">
+          ✕
+        </button>
+      </div>
+      <div id="full-lyrics-container" class="flex-1 overflow-y-auto p-4 space-y-2.5 no-scrollbar">
+        <!-- 由 JS 動態填入所有歌詞與單字 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈出視窗 2：我的收藏單字本 ==================== -->
+  <div id="modal-wordbook" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[460px] h-[76vh] rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">我的韓文單字本</h2>
+          <p class="text-xs text-gray-500">點擊「遮蔽中文」可自我測驗單字記憶</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-toggle-quiz" class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-semibold">
+            遮蔽中文
+          </button>
+          <button onclick="closeModal('modal-wordbook')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="wordbook-container" class="flex-1 overflow-y-auto p-4 space-y-2.5 no-scrollbar">
+        <!-- 由 JS 動態填入已收藏單字 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈出視窗 3：自訂 YouTube 歌曲範本匯入器 ==================== -->
+  <div id="modal-add-song" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-[460px] max-h-[86vh] rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-gray-900">切換或自訂 YouTube MV</h2>
+          <p class="text-xs text-gray-500">貼上任何 YouTube 網址即可建立新的學習卡片</p>
+        </div>
+        <button onclick="closeModal('modal-add-song')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200">
+          ✕
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">YouTube 影片網址或 Video ID</label>
+          <input id="input-yt-url" type="text" placeholder="例如：https://www.youtube.com/watch?v=VcjzHMhBtf0" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">歌曲名稱</label>
+            <input id="input-song-title" type="text" placeholder="例如：예뻤어" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">歌手 / 樂團</label>
+            <input id="input-song-artist" type="text" placeholder="例如：DAY6" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">
+            自訂時間軸歌詞 (格式：<code class="bg-gray-100 px-1 rounded">秒數 | 韓文 | 中文 | 單字:意思</code>)
+          </label>
+          <textarea id="input-custom-lyrics" rows="4" placeholder="15 | 우린 옥탑방에서 밤을 지새웠지 | 我們曾在屋塔房裡徹夜未眠 | 옥탑방:屋塔房&#10;22 | 별이 쏟아지는 밤 | 星光傾瀉的夜晚 | 별:星星" class="w-full px-3.5 py-2 text-xs font-mono border border-gray-300 rounded-xl focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button id="btn-reset-rooftop" class="flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-700 text-sm font-semibold hover:bg-gray-200 transition">
+            恢復 N.Flying 預設
+          </button>
+          <button id="btn-apply-custom" class="flex-1 py-2.5 rounded-xl bg-gray-900 text-white text-sm font-semibold hover:bg-black transition">
+            載入此歌曲
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量浮動通知 Toast -->
+  <div id="toast-msg" class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-gray-900/90 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+    提示訊息
+  </div>
+
+  <!-- ==================== JavaScript 邏輯與 N.Flying 歌詞資料庫 ==================== -->
+  <script>
+    /**
+     * N.Flying (엔플라잉) - 옥탑방 (Rooftop) 24 句完整時間軸歌詞與單字解析
+     * 官方 MV Video ID: VcjzHMhBtf0 / 備用音源 Video ID: _336c82g27g
+     */
+    const DEFAULT_SONG_DATA = {
+      videoId: "VcjzHMhBtf0",
+      altVideoId: "_336c82g27g",
+      title: "옥탑방 (Rooftop)",
+      artist: "엔플라잉 (N.Flying)",
+      duration: 212, // 03:32
+      lyrics: [
+        {
+          time: 14,
+          endTime: 22,
+          section: "Verse 1",
+          ko: "우린 옥탑방에서 밤을 지새웠지",
+          zh: "我們曾在屋塔房裡徹夜未眠啊",
+          words: [
+            { word: "옥탑방", baseForm: "옥탑방", pos: "名詞", meaning: "屋塔房（頂樓加蓋房間）", note: "韓國常見的頂樓租屋房型" },
+            { word: "밤을 지새우다", baseForm: "지새우다", pos: "動詞", meaning: "熬夜、徹夜未眠", note: "밤(夜晚) + 지새우다(度過整夜)" }
+          ]
+        },
+        {
+          time: 22,
+          endTime: 30,
+          section: "Verse 1",
+          ko: "유난히 춥던 겨울이 지나고",
+          zh: "格外寒冷的冬天過去之後",
+          words: [
+            { word: "유난히", baseForm: "유난히", pos: "副詞", meaning: "格外、特別", note: "比平常更加明顯地" },
+            { word: "춥던", baseForm: "춥다", pos: "形容詞", meaning: "寒冷的（回想過去）", note: "ㅂ不規則變化 + -던(過去回想)" },
+            { word: "지나다", baseForm: "지나다", pos: "動詞", meaning: "經過、過去", note: "시간이 지나다 時間流逝" }
+          ]
+        },
+        {
+          time: 30,
+          endTime: 38,
+          section: "Verse 1",
+          ko: "따뜻한 봄바람이 불어올 때쯤",
+          zh: "大約在溫暖春風吹來的時候",
+          words: [
+            { word: "따뜻하다", baseForm: "따뜻하다", pos: "形容詞", meaning: "溫暖的", note: "形容天氣或心意溫暖" },
+            { word: "봄바람", baseForm: "봄바람", pos: "名詞", meaning: "春風", note: "봄(春天) + 바람(風)" },
+            { word: "-ㄹ 때쯤", baseForm: "때", pos: "慣用語", meaning: "大約在...的時候", note: "表示大約的時間點" }
+          ]
+        },
+        {
+          time: 38,
+          endTime: 46,
+          section: "Pre-Chorus",
+          ko: "너와 함께했던 그 시간들이",
+          zh: "曾與你一起度過的那些時光",
+          words: [
+            { word: "함께하다", baseForm: "함께하다", pos: "動詞", meaning: "一起、共同", note: "함께(一起) + 하다" },
+            { word: "시간", baseForm: "시간", pos: "名詞", meaning: "時間、時光", note: "漢字詞「時間」" }
+          ]
+        },
+        {
+          time: 46,
+          endTime: 54,
+          section: "Pre-Chorus",
+          ko: "아직도 선명하게 기억나",
+          zh: "至今依然鮮明地浮現在腦海",
+          words: [
+            { word: "아직도", baseForm: "아직", pos: "副詞", meaning: "至今仍然、還", note: "아직(還) + 도(也/強調)" },
+            { word: "선명하다", baseForm: "선명하다", pos: "形容詞", meaning: "鮮明、清晰", note: "漢字詞「鮮明」" },
+            { word: "기억나다", baseForm: "기억나다", pos: "動詞", meaning: "想起、浮現記憶", note: "기억(記憶) + 나다(產生)" }
+          ]
+        },
+        {
+          time: 54,
+          endTime: 62,
+          section: "Chorus",
+          ko: "별이 쏟아지는 밤",
+          zh: "星光傾瀉而下的夜晚",
+          words: [
+            { word: "별", baseForm: "별", pos: "名詞", meaning: "星星", note: "별빛 星光" },
+            { word: "쏟아지다", baseForm: "쏟아지다", pos: "動詞", meaning: "傾瀉、湧出", note: "比喻星光或大雨傾瀉" }
+          ]
+        },
+        {
+          time: 62,
+          endTime: 70,
+          section: "Chorus",
+          ko: "우리는 서로의 품에 기대어",
+          zh: "我們彼此依偎在對方的懷裡",
+          words: [
+            { word: "서로", baseForm: "서로", pos: "名詞/副詞", meaning: "彼此、互相", note: "서로의 彼此的" },
+            { word: "품", baseForm: "품", pos: "名詞", meaning: "懷抱、胸懷", note: "품에 안기다 抱在懷裡" },
+            { word: "기대다", baseForm: "기대다", pos: "動詞", meaning: "倚靠、依偎", note: "기대어 連接語尾「依靠著」" }
+          ]
+        },
+        {
+          time: 70,
+          endTime: 78,
+          section: "Chorus",
+          ko: "아무 걱정 없이 웃곤 했었지",
+          zh: "曾毫無憂慮地展露笑容啊",
+          words: [
+            { word: "걱정", baseForm: "걱정", pos: "名詞", meaning: "擔心、憂慮", note: "걱정 없이 沒有擔心地" },
+            { word: "웃다", baseForm: "웃다", pos: "動詞", meaning: "笑", note: "-곤 하다 表示過去經常做某事" }
+          ]
+        },
+        {
+          time: 78,
+          endTime: 86,
+          section: "Chorus",
+          ko: "영원할 것 같았던 우리 둘",
+          zh: "曾以為會直到永遠的我們倆",
+          words: [
+            { word: "영원하다", baseForm: "영원하다", pos: "形容詞", meaning: "永遠", note: "漢字詞「永遠」" },
+            { word: "-ㄹ 것 같다", baseForm: "같다", pos: "慣用語", meaning: "好像會...", note: "表示推測或當時的感覺" }
+          ]
+        },
+        {
+          time: 86,
+          endTime: 95,
+          section: "Rap / Verse 2",
+          ko: "니가 없인 아무것도 못해",
+          zh: "沒有你的話我什麼都做不了",
+          words: [
+            { word: "니가", baseForm: "너", pos: "代名詞", meaning: "你（口語主格）", note: "네가 在口語與歌詞常唸寫為 니가" },
+            { word: "아무것도", baseForm: "아무것", pos: "代名詞", meaning: "什麼也（不）", note: "後接否定詞 못해 / 안 해" },
+            { word: "못하다", baseForm: "못하다", pos: "動詞", meaning: "不能、無法做到", note: "表示能力或情況不允許" }
+          ]
+        },
+        {
+          time: 95,
+          endTime: 103,
+          section: "Rap / Verse 2",
+          ko: "이제는 혼자 남은 이 방 안에",
+          zh: "如今只剩下獨自一人的這房間裡",
+          words: [
+            { word: "이제는", baseForm: "이제", pos: "副詞", meaning: "如今、現在", note: "帶有與過去對比的語氣" },
+            { word: "혼자", baseForm: "혼자", pos: "名詞/副詞", meaning: "獨自、一個人", note: "혼자 남다 獨自留下" }
+          ]
+        },
+        {
+          time: 103,
+          endTime: 111,
+          section: "Rap / Verse 2",
+          ko: "네 흔적들만 가득 남아있어",
+          zh: "只滿滿殘留著你的痕跡",
+          words: [
+            { word: "흔적", baseForm: "흔적", pos: "名詞", meaning: "痕跡", note: "漢字詞「痕跡」" },
+            { word: "가득", baseForm: "가득", pos: "副詞", meaning: "滿滿地", note: "가득 차다 裝滿" }
+          ]
+        },
+        {
+          time: 111,
+          endTime: 119,
+          section: "Rap / Verse 2",
+          ko: "창문을 열면 들어오는 밤공기",
+          zh: "打開窗戶便吹進來的夜風空氣",
+          words: [
+            { word: "창문", baseForm: "창문", pos: "名詞", meaning: "窗戶", note: "창문을 열다 開窗" },
+            { word: "밤공기", baseForm: "밤공기", pos: "名詞", meaning: "夜裡的空氣", note: "밤(夜) + 공기(空氣)" }
+          ]
+        },
+        {
+          time: 119,
+          endTime: 127,
+          section: "Pre-Chorus 2",
+          ko: "유난히 오늘따라 네가 보고 싶어",
+          zh: "偏偏在今天格外地想念你",
+          words: [
+            { word: "오늘따라", baseForm: "오늘따라", pos: "副詞", meaning: "偏偏今天", note: "名詞 + 따라 表示「偏偏在某時」" },
+            { word: "보고 싶다", baseForm: "보다", pos: "慣用語", meaning: "想念", note: "字面「想見」，韓文最常用「我想你」" }
+          ]
+        },
+        {
+          time: 127,
+          endTime: 135,
+          section: "Chorus 2",
+          ko: "별이 쏟아지는 밤",
+          zh: "星光傾瀉而下的夜晚",
+          words: [
+            { word: "밤", baseForm: "밤", pos: "名詞", meaning: "夜晚", note: "밤하늘 夜空" }
+          ]
+        },
+        {
+          time: 135,
+          endTime: 143,
+          section: "Chorus 2",
+          ko: "우리는 서로의 품에 기대어",
+          zh: "我們彼此依偎在對方的懷裡",
+          words: [
+            { word: "기대어", baseForm: "기대다", pos: "動詞", meaning: "依偎著", note: "副歌核心意象" }
+          ]
+        },
+        {
+          time: 143,
+          endTime: 151,
+          section: "Chorus 2",
+          ko: "아무 걱정 없이 웃곤 했었지",
+          zh: "曾毫無憂慮地展露笑容啊",
+          words: [
+            { word: "아무", baseForm: "아무", pos: "冠詞", meaning: "任何", note: "搭配否定詞 없이 表示「毫無任何」" }
+          ]
+        },
+        {
+          time: 151,
+          endTime: 159,
+          section: "Bridge",
+          ko: "혹시 너도 가끔 내 생각을 할까",
+          zh: "你是否偶爾也會想起我呢",
+          words: [
+            { word: "혹시", baseForm: "혹시", pos: "副詞", meaning: "或許、說不定", note: "用於疑問句表達小心翼翼的猜測" },
+            { word: "가끔", baseForm: "가끔", pos: "副詞", meaning: "偶爾、有時", note: "頻率副詞" },
+            { word: "생각하다", baseForm: "생각하다", pos: "動詞", meaning: "想、思考", note: "내 생각을 하다 想我" }
+          ]
+        },
+        {
+          time: 159,
+          endTime: 168,
+          section: "Bridge",
+          ko: "이 밤이 지나면 잊혀질까 봐",
+          zh: "好怕過了今夜就會被遺忘",
+          words: [
+            { word: "잊혀지다", baseForm: "잊혀지다", pos: "動詞", meaning: "被遺忘", note: "잊다(忘記) 的被動形" },
+            { word: "-ㄹ까 봐", baseForm: "보다", pos: "文法", meaning: "擔心會...、怕...", note: "表達對未來的擔憂" }
+          ]
+        },
+        {
+          time: 168,
+          endTime: 177,
+          section: "Bridge",
+          ko: "다시 돌아갈 수 있다면",
+          zh: "如果能夠再次回到過去的話",
+          words: [
+            { word: "다시", baseForm: "다시", pos: "副詞", meaning: "再次、重新", note: "常用副詞" },
+            { word: "돌아가다", baseForm: "돌아가다", pos: "動詞", meaning: "回去、返回", note: "돌다(轉) + 아 가다(去)" }
+          ]
+        },
+        {
+          time: 177,
+          endTime: 186,
+          section: "Final Chorus",
+          ko: "옥탑방에 올라가 별을 보며",
+          zh: "爬上屋塔房仰望著星星",
+          words: [
+            { word: "올라가다", baseForm: "올라가다", pos: "動詞", meaning: "上去、爬上", note: "오르다 + 아 가다" },
+            { word: "보며", baseForm: "보다", pos: "動詞", meaning: "看著（同時）", note: "-(으)며 表示兩個動作同時進行" }
+          ]
+        },
+        {
+          time: 186,
+          endTime: 195,
+          section: "Final Chorus",
+          ko: "그때처럼 너를 꼭 안아줄 텐데",
+          zh: "我一定會像那時候一樣緊緊抱住你",
+          words: [
+            { word: "그때처럼", baseForm: "처럼", pos: "助詞", meaning: "像那時候一樣", note: "名詞 + 처럼 表示「像...一樣」" },
+            { word: "꼭", baseForm: "꼭", pos: "副詞", meaning: "緊緊地、一定要", note: "꼭 안아주다 緊緊擁抱" },
+            { word: "안아주다", baseForm: "안아주다", pos: "動詞", meaning: "擁抱（為某人）", note: "안다(抱) + 아 주다" }
+          ]
+        },
+        {
+          time: 195,
+          endTime: 204,
+          section: "Outro",
+          ko: "우리 함께했던 그 옥탑방에서",
+          zh: "在我們曾經一起待過的那間屋塔房裡",
+          words: [
+            { word: "-에서", baseForm: "에서", pos: "助詞", meaning: "在（某場所）", note: "動作發生的地點助詞" }
+          ]
+        },
+        {
+          time: 204,
+          endTime: 212,
+          section: "Outro",
+          ko: "그때가 참 좋았어",
+          zh: "那時候真的好美好",
+          words: [
+            { word: "참", baseForm: "참", pos: "副詞", meaning: "真、非常", note: "口語中常用來加強語氣" },
+            { word: "좋았어", baseForm: "좋다", pos: "形容詞", meaning: "好、美好（過去式）", note: "좋다 + 았어" }
+          ]
+        }
+      ]
+    };
+
+    // ==================== 全域狀態管理 ====================
+    let currentSong = JSON.parse(JSON.stringify(DEFAULT_SONG_DATA));
+    let usingAltSource = false;
+    let isPracticeMode = false;
+    let isPlaying = false;
+    let currentTime = 0;
+    let activeLineIndex = -1;
+    let isQuizHideMeaning = false;
+
+    // 播放功能狀態
+    const speeds = [1, 0.75, 1.25, 1.5];
+    let speedIdx = 0;
+    let isSingleLineLoop = false;
+    let abLoopState = 0; // 0: 關閉, 1: 已設 A 點, 2: A-B 循環啟動
+    let pointA = null;
+    let pointB = null;
+
+    // 收藏單字本
+    let savedWords = JSON.parse(localStorage.getItem("kpop_saved_words") || "[]");
+
+    // 計時器與拖曳狀態
+    let syncInterval = null;
+    let isScrubbing = false;
+
+    // ==================== DOM 元素快取 ====================
+    const elYtIframe = document.getElementById("yt-iframe");
+    const elPracticeOverlay = document.getElementById("practice-mode-overlay");
+    const elSourceStatusText = document.getElementById("source-status-text");
+    const elProgressCounter = document.getElementById("progress-counter");
+    const elProgressFill = document.getElementById("progress-fill");
+    const elDuckMascot = document.getElementById("duck-mascot");
+    const elCurrentTimeDisplay = document.getElementById("current-time-display");
+    const elDurationDisplay = document.getElementById("duration-display");
+    const elIdleGuide = document.getElementById("idle-guide");
+    const elActiveLyricContainer = document.getElementById("active-lyric-container");
+    const elLyricSectionTag = document.getElementById("lyric-section-tag");
+    const elLyricTimestampTag = document.getElementById("lyric-timestamp-tag");
+    const elCurrentKoLyric = document.getElementById("current-ko-lyric");
+    const elCurrentZhLyric = document.getElementById("current-zh-lyric");
+    const elVocabCardsWrapper = document.getElementById("vocab-cards-wrapper");
+    const elIconPlay = document.getElementById("icon-play");
+    const elIconPause = document.getElementById("icon-pause");
+    const elLoopStatusBadge = document.getElementById("loop-status-badge");
+
+    // ==================== 工具函式 ====================
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-msg");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById("saved-count-badge");
+      if (savedWords.length > 0) {
+        badge.textContent = savedWords.length;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    // ==================== YouTube postMessage 雙向控制與備援計時引擎 ====================
+    function sendYTCommand(func, args = []) {
+      if (isPracticeMode || !elYtIframe || !elYtIframe.contentWindow) return;
+      try {
+        elYtIframe.contentWindow.postMessage(
+          JSON.stringify({
+            event: "command",
+            func: func,
+            args: args
+          }),
+          "*"
+        );
+      } catch (e) {
+        // 忽略跨域限制錯誤，由內建計時引擎持續同步
+      }
+    }
+
+    // 監聽來自 YouTube iframe 的狀態與時間回報
+    window.addEventListener("message", (event) => {
+      if (!event.data || typeof event.data !== "string") return;
+      try {
+        const data = JSON.parse(event.data);
+        if (data.event === "infoDelivery" && data.info) {
+          if (typeof data.info.currentTime === "number" && !isScrubbing && !isPracticeMode) {
+            currentTime = data.info.currentTime;
+          }
+          if (typeof data.info.duration === "number" && data.info.duration > 0) {
+            currentSong.duration = Math.floor(data.info.duration);
+          }
+          if (typeof data.info.playerState === "number" && !isPracticeMode) {
+            if (data.info.playerState === 1 && !isPlaying) setPlayingUI(true);
+            if ((data.info.playerState === 2 || data.info.playerState === 0) && isPlaying) {
+              setPlayingUI(false);
+            }
+          }
+        }
+      } catch (e) {
+        // 非 JSON 訊息略過
+      }
+    });
+
+    // 定期向 YouTube iframe 請求監聽事件
+    function initIframeListener() {
+      setInterval(() => {
+        if (!isPracticeMode && elYtIframe && elYtIframe.contentWindow) {
+          try {
+            elYtIframe.contentWindow.postMessage(
+              JSON.stringify({ event: "listening", id: 1 }),
+              "*"
+            );
+          } catch (e) {}
+        }
+      }, 1000);
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        elIconPlay.classList.add("hidden");
+        elIconPause.classList.remove("hidden");
+        elDuckMascot.classList.remove("duck-idle");
+        elDuckMascot.classList.add("duck-playing");
+      } else {
+        elIconPlay.classList.remove("hidden");
+        elIconPause.classList.add("hidden");
+        elDuckMascot.classList.remove("duck-playing");
+        elDuckMascot.classList.add("duck-idle");
+      }
+    }
+
+    // ==================== 核心時間軸同步迴圈 (無縫結合 YouTube 與內建時鐘) ====================
+    function startSyncLoop() {
+      if (syncInterval) clearInterval(syncInterval);
+      syncInterval = setInterval(() => {
+        if (isPlaying && !isScrubbing) {
+          // 推進本地時鐘（若 YouTube 有回傳真實時間會自動校準覆蓋；若手機阻擋 YouTube 播放，本地時鐘會平滑接管）
+          currentTime += 0.2 * speeds[speedIdx];
+          if (currentTime >= currentSong.duration) {
+            currentTime = 0;
+            setPlayingUI(false);
+            sendYTCommand("pauseVideo");
+          }
+        }
+
+        // 處理 AB 區段複讀邏輯
+        if (abLoopState === 2 && pointA !== null && pointB !== null && isPlaying) {
+          if (currentTime >= pointB) {
+            seekToTime(pointA);
+            return;
+          }
+        }
+
+        // 處理單句循環邏輯
+        if (isSingleLineLoop && activeLineIndex >= 0 && isPlaying) {
+          const line = currentSong.lyrics[activeLineIndex];
+          if (line && currentTime >= line.endTime - 0.15) {
+            seekToTime(line.time);
+            return;
+          }
+        }
+
+        updateProgressUI();
+        syncLyricsByTime(currentTime);
+      }, 200);
+    }
+
+    function updateProgressUI() {
+      elCurrentTimeDisplay.textContent = formatTime(currentTime);
+      elDurationDisplay.textContent = formatTime(currentSong.duration);
+
+      const pct = Math.min(100, Math.max(0, (currentTime / currentSong.duration) * 100));
+      elProgressFill.style.width = `${pct}%`;
+      const clampedLeft = Math.min(96, Math.max(4, pct));
+      elDuckMascot.style.left = `${clampedLeft}%`;
+    }
+
+    function syncLyricsByTime(time) {
+      const list = currentSong.lyrics;
+      let foundIdx = -1;
+      for (let i = 0; i < list.length; i++) {
+        if (time >= list[i].time && time < list[i].endTime) {
+          foundIdx = i;
+          break;
+        }
+      }
+
+      if (foundIdx === -1 && time >= list[0]?.time) {
+        for (let i = list.length - 1; i >= 0; i--) {
+          if (time >= list[i].time) {
+            foundIdx = i;
+            break;
+          }
+        }
+      }
+
+      if (foundIdx !== -1 && foundIdx !== activeLineIndex) {
+        activeLineIndex = foundIdx;
+        renderActiveLyricCard(activeLineIndex);
+      }
+    }
+
+    // ==================== 渲染歌詞與單字解析卡片 ====================
+    function renderActiveLyricCard(index) {
+      const total = currentSong.lyrics.length;
+      elProgressCounter.textContent = `${index + 1} / ${total}`;
+
+      if (index < 0 || index >= total) {
+        elIdleGuide.classList.remove("hidden");
+        elActiveLyricContainer.classList.add("hidden");
+        return;
+      }
+
+      const item = currentSong.lyrics[index];
+      elIdleGuide.classList.add("hidden");
+      elActiveLyricContainer.classList.remove("hidden");
+      elActiveLyricContainer.classList.add("flex");
+
+      // 重新觸發淡入動畫
+      elActiveLyricContainer.classList.remove("animate-lyric");
+      void elActiveLyricContainer.offsetWidth;
+      elActiveLyricContainer.classList.add("animate-lyric");
+
+      elLyricSectionTag.textContent = item.section || "Lyric";
+      elLyricTimestampTag.textContent = formatTime(item.time);
+      elCurrentKoLyric.textContent = item.ko;
+      elCurrentZhLyric.textContent = item.zh;
+
+      // 生成單字解析卡片
+      elVocabCardsWrapper.innerHTML = "";
+      (item.words || []).forEach((w) => {
+        const isSaved = savedWords.some((sw) => sw.word === w.word);
+        const card = document.createElement("div");
+        card.className =
+          "bg-white hover:bg-amber-50/30 rounded-xl p-3 shadow-2xs border border-gray-100 flex items-center justify-between gap-3 cursor-pointer transition active:scale-[0.99]";
+        card.onclick = () => toggleSaveWord(w);
+
+        card.innerHTML = `
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[16px] font-bold text-gray-900 font-kr">${w.word}</span>
+              ${
+                w.baseForm && w.baseForm !== w.word
+                  ? `<span class="text-[11px] text-gray-400 font-kr">(原形: ${w.baseForm})</span>`
+                  : ""
+              }
+              <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-gray-100 text-gray-600">
+                ${w.pos || "單字"}
+              </span>
+            </div>
+            <p class="text-[13px] font-semibold text-amber-700 mt-0.5">${w.meaning}</p>
+            ${w.note ? `<p class="text-[11px] text-gray-500 mt-0.5 truncate">${w.note}</p>` : ""}
+          </div>
+          <button class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
+            isSaved ? "bg-amber-100 text-amber-500" : "bg-gray-100 text-gray-400"
+          }" title="收藏單字">
+            <svg class="w-4 h-4" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+          </button>
+        `;
+        elVocabCardsWrapper.appendChild(card);
+      });
+    }
+
+    function toggleSaveWord(wordObj) {
+      const idx = savedWords.findIndex((sw) => sw.word === wordObj.word);
+      if (idx >= 0) {
+        savedWords.splice(idx, 1);
+        showToast(`已從單字本移除「${wordObj.word}」`);
+      } else {
+        savedWords.push({
+          ...wordObj,
+          songTitle: currentSong.title
+        });
+        showToast(`已收藏「${wordObj.word}」到單字本！`);
+      }
+      localStorage.setItem("kpop_saved_words", JSON.stringify(savedWords));
+      updateSavedBadge();
+      if (activeLineIndex >= 0) renderActiveLyricCard(activeLineIndex);
+    }
+
+    // ==================== 播放與控制操作 ====================
+    function seekToTime(sec) {
+      currentTime = Math.max(0, Math.min(currentSong.duration, sec));
+      sendYTCommand("seekTo", [currentTime, true]);
+      updateProgressUI();
+      syncLyricsByTime(currentTime);
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        setPlayingUI(false);
+        sendYTCommand("pauseVideo");
+      } else {
+        setPlayingUI(true);
+        sendYTCommand("playVideo");
+        if (currentTime < currentSong.lyrics[0].time && activeLineIndex === -1) {
+          showToast("開始播放！前奏約 14 秒後出現第一句歌詞");
+        }
+      }
+    }
+
+    // ==================== 影片來源切換 & 模擬播放模式 ====================
+    document.getElementById("btn-switch-source").addEventListener("click", (e) => {
+      isPracticeMode = false;
+      elPracticeOverlay.classList.add("hidden");
+      usingAltSource = !usingAltSource;
+      const targetId = usingAltSource
+        ? currentSong.altVideoId || currentSong.videoId
+        : currentSong.videoId;
+
+      elYtIframe.src = `https://www.youtube.com/embed/${targetId}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
+      elSourceStatusText.textContent = usingAltSource
+        ? "來源：YouTube 備用音源版"
+        : "來源：YouTube 官方 MV";
+      e.currentTarget.textContent = usingAltSource ? "切回官方 MV" : "切換音源版";
+      setPlayingUI(false);
+      showToast(usingAltSource ? "已切換至備用音源版影片" : "已切回官方 MV 影片");
+    });
+
+    document.getElementById("btn-toggle-practice").addEventListener("click", (e) => {
+      isPracticeMode = !isPracticeMode;
+      if (isPracticeMode) {
+        sendYTCommand("pauseVideo");
+        elPracticeOverlay.classList.remove("hidden");
+        elSourceStatusText.textContent = "模式：離線模擬計時同步";
+        e.currentTarget.textContent = "返回影片";
+        showToast("已開啟模擬計時模式，按下播放即可同步歌詞！");
+      } else {
+        elPracticeOverlay.classList.add("hidden");
+        elSourceStatusText.textContent = usingAltSource
+          ? "來源：YouTube 備用音源版"
+          : "來源：YouTube 官方 MV";
+        e.currentTarget.textContent = "模擬播放模式";
+        showToast("已返回 YouTube 影片視窗");
+      }
+    });
+
+    // ==================== 綁定控制按鈕事件 ====================
+    document.getElementById("btn-play-pause").addEventListener("click", togglePlayPause);
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      seekToTime(0);
+      activeLineIndex = -1;
+      elProgressCounter.textContent = `0 / ${currentSong.lyrics.length}`;
+      elIdleGuide.classList.remove("hidden");
+      elActiveLyricContainer.classList.add("hidden");
+      showToast("已回到歌曲開頭 00:00");
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      const targetIdx = activeLineIndex <= 0 ? 0 : activeLineIndex - 1;
+      const targetLine = currentSong.lyrics[targetIdx];
+      if (targetLine) {
+        activeLineIndex = targetIdx;
+        renderActiveLyricCard(targetIdx);
+        seekToTime(targetLine.time);
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      const targetIdx =
+        activeLineIndex < currentSong.lyrics.length - 1 ? activeLineIndex + 1 : 0;
+      const targetLine = currentSong.lyrics[targetIdx];
+      if (targetLine) {
+        activeLineIndex = targetIdx;
+        renderActiveLyricCard(targetIdx);
+        seekToTime(targetLine.time);
+      }
+    });
+
+    // 支援點擊與觸控拖曳小鴨進度條
+    const elProgressTrack = document.getElementById("progress-track");
+    function handleScrubEvent(clientX) {
+      const rect = elProgressTrack.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      seekToTime(ratio * currentSong.duration);
+    }
+
+    elProgressTrack.addEventListener("mousedown", (e) => {
+      isScrubbing = true;
+      handleScrubEvent(e.clientX);
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (isScrubbing) handleScrubEvent(e.clientX);
+    });
+    window.addEventListener("mouseup", () => {
+      isScrubbing = false;
+    });
+
+    elProgressTrack.addEventListener("touchstart", (e) => {
+      isScrubbing = true;
+      if (e.touches[0]) handleScrubEvent(e.touches[0].clientX);
+    }, { passive: true });
+    elProgressTrack.addEventListener("touchmove", (e) => {
+      if (isScrubbing && e.touches[0]) handleScrubEvent(e.touches[0].clientX);
+    }, { passive: true });
+    elProgressTrack.addEventListener("touchend", () => {
+      isScrubbing = false;
+    });
+
+    // 1. 倍速切換按鈕
+    document.getElementById("btn-speed").addEventListener("click", (e) => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      const rate = speeds[speedIdx];
+      e.currentTarget.textContent = `${rate}x`;
+      sendYTCommand("setPlaybackRate", [rate]);
+      showToast(`播放速度已切換為 ${rate}x`);
+    });
+
+    // 4. 單句循環按鈕
+    document.getElementById("btn-loop-line").addEventListener("click", (e) => {
+      isSingleLineLoop = !isSingleLineLoop;
+      e.currentTarget.classList.toggle("active", isSingleLineLoop);
+      if (isSingleLineLoop) {
+        elLoopStatusBadge.textContent = "單句循環中";
+        elLoopStatusBadge.classList.remove("hidden");
+        if (activeLineIndex === -1) {
+          activeLineIndex = 0;
+          renderActiveLyricCard(0);
+          seekToTime(currentSong.lyrics[0].time);
+        }
+        showToast("已開啟單句循環播放");
+      } else {
+        if (abLoopState !== 2) elLoopStatusBadge.classList.add("hidden");
+        showToast("已關閉單句循環");
+      }
+    });
+
+    // 5. AB 區段循環按鈕
+    document.getElementById("btn-ab-loop").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      if (abLoopState === 0) {
+        abLoopState = 1;
+        pointA = currentTime;
+        btn.textContent = "A-";
+        btn.classList.add("active");
+        showToast(`已設定起點 A (${formatTime(pointA)})，再按一次設定終點 B`);
+      } else if (abLoopState === 1) {
+        if (currentTime <= pointA + 1) {
+          showToast("終點 B 必須晚於起點 A");
+          return;
+        }
+        abLoopState = 2;
+        pointB = currentTime;
+        btn.textContent = "A-B";
+        elLoopStatusBadge.textContent = `AB循環 ${formatTime(pointA)}~${formatTime(pointB)}`;
+        elLoopStatusBadge.classList.remove("hidden");
+        seekToTime(pointA);
+        showToast("已啟動 A-B 區段循環複讀！");
+      } else {
+        abLoopState = 0;
+        pointA = null;
+        pointB = null;
+        btn.textContent = "AB";
+        btn.classList.remove("active");
+        if (!isSingleLineLoop) elLoopStatusBadge.classList.add("hidden");
+        showToast("已解除 A-B 區段循環");
+      }
+    });
+
+    // ==================== 彈窗控制邏輯 ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    // 2. 打開完整歌詞與單字清單
+    document.getElementById("btn-list").addEventListener("click", () => {
+      const container = document.getElementById("full-lyrics-container");
+      container.innerHTML = "";
+      currentSong.lyrics.forEach((item, idx) => {
+        const isCurrent = idx === activeLineIndex;
+        const div = document.createElement("div");
+        div.className = `p-3.5 rounded-2xl border transition cursor-pointer ${
+          isCurrent
+            ? "bg-amber-50/90 border-amber-300"
+            : "bg-gray-50 border-gray-100 hover:bg-gray-100"
+        }`;
+        div.onclick = () => {
+          activeLineIndex = idx;
+          renderActiveLyricCard(idx);
+          seekToTime(item.time);
+          setPlayingUI(true);
+          sendYTCommand("playVideo");
+          closeModal("modal-list");
+        };
+
+        const wordBadges = (item.words || [])
+          .map(
+            (w) =>
+              `<span class="inline-block text-[11px] bg-white border border-gray-200 px-2 py-0.5 rounded-md text-gray-700 font-kr mr-1.5 mt-1.5">
+                <b>${w.word}</b> · ${w.meaning}
+              </span>`
+          )
+          .join("");
+
+        div.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-gray-400 font-mono mb-1">
+            <span>#${idx + 1} · ${item.section || "Lyric"}</span>
+            <span>${formatTime(item.time)}</span>
+          </div>
+          <p class="text-[15px] font-bold text-gray-900 font-kr">${item.ko}</p>
+          <p class="text-[13px] text-gray-600 mt-0.5">${item.zh}</p>
+          <div class="mt-1">${wordBadges}</div>
+        `;
+        container.appendChild(div);
+      });
+      openModal("modal-list");
+    });
+
+    // 3. 打開我的收藏單字本
+    document.getElementById("btn-wordbook").addEventListener("click", () => {
+      renderWordbookModal();
+      openModal("modal-wordbook");
+    });
+
+    document.getElementById("btn-toggle-quiz").addEventListener("click", (e) => {
+      isQuizHideMeaning = !isQuizHideMeaning;
+      e.currentTarget.textContent = isQuizHideMeaning ? "顯示中文" : "遮蔽中文";
+      renderWordbookModal();
+    });
+
+    function renderWordbookModal() {
+      const container = document.getElementById("wordbook-container");
+      if (savedWords.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 text-gray-400">
+            <p class="text-sm font-medium">目前還沒有收藏的單字喔！</p>
+            <p class="text-xs mt-1">播放歌曲時，點擊歌詞下方的單字卡即可加入收藏。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = "";
+      savedWords.forEach((w, idx) => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-2xl bg-gray-50 border border-gray-100 flex items-center justify-between gap-3";
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold text-gray-900 font-kr">${w.word}</span>
+              <span class="text-[10px] bg-white border border-gray-200 px-1.5 py-0.5 rounded text-gray-600">${w.pos}</span>
+            </div>
+            <p class="text-sm font-semibold text-amber-700 mt-0.5 ${isQuizHideMeaning ? "blur-xs select-none" : ""}">
+              ${w.meaning}
+            </p>
+            <p class="text-[11px] text-gray-400 mt-0.5">出自：${w.songTitle || currentSong.title}</p>
+          </div>
+          <button onclick="removeSavedWord(${idx})" class="text-xs text-red-500 hover:bg-red-50 px-2.5 py-1.5 rounded-lg font-medium">
+            移除
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.removeSavedWord = function (idx) {
+      savedWords.splice(idx, 1);
+      localStorage.setItem("kpop_saved_words", JSON.stringify(savedWords));
+      updateSavedBadge();
+      renderWordbookModal();
+      if (activeLineIndex >= 0) renderActiveLyricCard(activeLineIndex);
+    };
+
+    // + 打開自訂 YouTube 歌曲範本視窗
+    document.getElementById("btn-add-song").addEventListener("click", () => {
+      openModal("modal-add-song");
+    });
+
+    function extractYouTubeID(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.trim().match(regExp);
+      if (match && match[1]) return match[1];
+      if (/^[a-zA-Z0-9_-]{11}$/.test(url.trim())) return url.trim();
+      return null;
+    }
+
+    document.getElementById("btn-apply-custom").addEventListener("click", () => {
+      const urlInput = document.getElementById("input-yt-url").value;
+      const titleInput = document.getElementById("input-song-title").value.trim() || "自訂 K-Pop 歌曲";
+      const artistInput = document.getElementById("input-song-artist").value.trim() || "未知藝人";
+      const lyricsText = document.getElementById("input-custom-lyrics").value.trim();
+
+      const vid = extractYouTubeID(urlInput);
+      if (!vid) {
+        showToast("請輸入有效的 YouTube 影片網址或 11 碼 Video ID");
+        return;
+      }
+
+      const parsedLyrics = [];
+      if (lyricsText) {
+        const lines = lyricsText.split("\n").filter((l) => l.trim());
+        lines.forEach((line, idx) => {
+          const parts = line.split("|").map((p) => p.trim());
+          const startSec = parseFloat(parts[0]) || idx * 8;
+          const ko = parts[1] || "가사 내용";
+          const zh = parts[2] || "中文翻譯";
+          const wordPairs = (parts[3] || "")
+            .split(",")
+            .map((wp) => wp.trim())
+            .filter(Boolean)
+            .map((wp) => {
+              const [w, m] = wp.split(":");
+              return { word: w || "", pos: "單字", meaning: m || "" };
+            });
+
+          parsedLyrics.push({
+            time: startSec,
+            endTime: startSec + 8,
+            section: `Line ${idx + 1}`,
+            ko,
+            zh,
+            words: wordPairs
+          });
+        });
+
+        for (let i = 0; i < parsedLyrics.length - 1; i++) {
+          parsedLyrics[i].endTime = parsedLyrics[i + 1].time;
+        }
+      } else {
+        parsedLyrics.push({
+          time: 0,
+          endTime: 240,
+          section: "播放中",
+          ko: titleInput,
+          zh: "已載入自訂 YouTube MV，可隨時在編輯器中擴充時間軸歌詞",
+          words: []
+        });
+      }
+
+      loadNewSongIntoPlayer({
+        videoId: vid,
+        altVideoId: vid,
+        title: titleInput,
+        artist: artistInput,
+        duration: parsedLyrics[parsedLyrics.length - 1].endTime + 10,
+        lyrics: parsedLyrics
+      });
+
+      closeModal("modal-add-song");
+      showToast(`已成功載入「${titleInput}」！`);
+    });
+
+    document.getElementById("btn-reset-rooftop").addEventListener("click", () => {
+      loadNewSongIntoPlayer(JSON.parse(JSON.stringify(DEFAULT_SONG_DATA)));
+      closeModal("modal-add-song");
+      showToast("已恢復 N.Flying《옥탑방 (Rooftop)》");
+    });
+
+    function loadNewSongIntoPlayer(songObj) {
+      currentSong = songObj;
+      usingAltSource = false;
+      isPracticeMode = false;
+      elPracticeOverlay.classList.add("hidden");
+      activeLineIndex = -1;
+      currentTime = 0;
+      setPlayingUI(false);
+
+      document.getElementById("song-title").textContent = currentSong.title;
+      document.getElementById("song-artist").textContent = currentSong.artist;
+      elProgressCounter.textContent = `0 / ${currentSong.lyrics.length}`;
+      elIdleGuide.classList.remove("hidden");
+      elActiveLyricContainer.classList.add("hidden");
+      elYtIframe.src = `https://www.youtube.com/embed/${currentSong.videoId}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1`;
+      updateProgressUI();
+    }
+
+    // ==================== 頁面載入啟動 ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      elProgressCounter.textContent = `0 / ${currentSong.lyrics.length}`;
+      updateSavedBadge();
+      initIframeListener();
+      startSyncLoop();
+    });
+  </script>
+</body>
+</html>
